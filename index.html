@@ -1,122 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MyTube - Video Streaming Platform</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MyTube is your personal video streaming platform. Explore trending videos, music, gaming, technology and entertainment.">
+  <meta name="theme-color" content="#09090d">
+  <title>MyTube - Watch Something Amazing</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Header / Navbar -->
-    <header class="navbar">
-        <div class="nav-left">
-            <button id="menu-btn" class="icon-btn"><i class="fas fa-bars"></i></button>
-            <a href="#" class="logo" onclick="resetHome()">
-                <i class="fab fa-youtube"></i>
-                <span>MyTube</span>
-            </a>
-        </div>
 
-        <div class="nav-center">
-            <div class="search-box">
-                <input type="text" id="search-input" placeholder="Search videos...">
-                <button id="search-btn"><i class="fas fa-search"></i></button>
-            </div>
-        </div>
+<header class="navbar">
+  <div class="brand" id="homeBtn">
+    <div class="logo">M<span>▶</span></div>
+    <span>My<span class="red">Tube</span></span>
+  </div>
 
-        <div class="nav-right">
-            <button id="add-video-modal-btn" class="upload-btn" title="Add Video">
-                <i class="fas fa-plus"></i> <span>Add Video</span>
-            </button>
-            <div class="user-avatar">A</div>
-        </div>
-    </header>
+  <div class="search-box">
+    <input type="search" id="searchInput"
+      placeholder="Search videos, creators...">
+    <button id="searchBtn">⌕</button>
+  </div>
 
-    <!-- Main Container -->
-    <div class="main-container">
-        <!-- Sidebar -->
-        <aside class="sidebar" id="sidebar">
-            <ul class="nav-links">
-                <li class="active" onclick="filterCategory('All', this)"><i class="fas fa-home"></i> <span>Home</span></li>
-                <li onclick="filterCategory('Trending', this)"><i class="fas fa-fire"></i> <span>Trending</span></li>
-                <li onclick="filterCategory('Coding', this)"><i class="fas fa-code"></i> <span>Coding</span></li>
-                <li onclick="filterCategory('Music', this)"><i class="fas fa-music"></i> <span>Music</span></li>
-                <li onclick="filterCategory('Gaming', this)"><i class="fas fa-gamepad"></i> <span>Gaming</span></li>
-                <li onclick="filterCategory('Tech', this)"><i class="fas fa-microchip"></i> <span>Tech</span></li>
-            </ul>
-        </aside>
+  <div class="nav-actions">
+    <button class="icon-btn" id="themeBtn" title="Change theme">☀</button>
+    <button class="upload-btn" id="uploadBtn">＋ Upload</button>
+    <div class="avatar">A</div>
+  </div>
+</header>
 
-        <!-- Content Area -->
-        <main class="content">
-            <!-- Video Player Section (Hidden initially, shows when video is clicked) -->
-            <section id="player-section" class="player-section hidden">
-                <div class="video-wrapper" id="video-container">
-                    <!-- Dynamic iframe or video tag will load here -->
-                </div>
-                <div class="video-details">
-                    <h1 id="player-title">Video Title</h1>
-                    <div class="video-meta-bar">
-                        <div class="channel-info">
-                            <div class="channel-avatar" id="player-avatar">C</div>
-                            <div>
-                                <h3 id="player-channel">Channel Name</h3>
-                                <span id="player-views">0 views • Just now</span>
-                            </div>
-                        </div>
-                        <div class="action-buttons">
-                            <button id="like-btn" class="action-btn"><i class="far fa-thumbs-up"></i> <span id="like-count">Like</span></button>
-                            <button id="share-btn" class="action-btn"><i class="fas fa-share"></i> Share</button>
-                            <button onclick="closePlayer()" class="action-btn close-btn"><i class="fas fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                    <div class="video-description" id="player-desc">
-                        Video description goes here...
-                    </div>
-                </div>
-            </section>
+<div class="layout">
+  <aside class="sidebar">
+    <button class="side-link active" data-category="All">⌂ <span>Home</span></button>
+    <button class="side-link" data-category="Trending">🔥 <span>Trending</span></button>
+    <button class="side-link" data-category="Music">♫ <span>Music</span></button>
+    <button class="side-link" data-category="Gaming">🎮 <span>Gaming</span></button>
+    <button class="side-link" data-category="Tech">💻 <span>Technology</span></button>
+    <button class="side-link" data-category="Education">📚 <span>Education</span></button>
 
-            <!-- Category Pills -->
-            <div class="category-bar" id="category-bar">
-                <button class="pill active" onclick="filterCategory('All', this)">All</button>
-                <button class="pill" onclick="filterCategory('Coding', this)">Coding</button>
-                <button class="pill" onclick="filterCategory('Music', this)">Music</button>
-                <button class="pill" onclick="filterCategory('Tech', this)">Tech</button>
-                <button class="pill" onclick="filterCategory('Gaming', this)">Gaming</button>
-                <button class="pill" onclick="filterCategory('Trending', this)">Trending</button>
-            </div>
+    <div class="side-divider"></div>
+    <p class="side-heading">YOUR SPACE</p>
+    <button class="side-link" id="historyBtn">◷ <span>History</span></button>
+    <button class="side-link" id="savedBtn">♡ <span>Saved Videos</span></button>
 
-            <!-- Video Grid -->
-            <section class="video-grid" id="video-grid">
-                <!-- Video cards will be injected dynamically by script.js -->
-            </section>
-        </main>
+    <div class="sidebar-bottom">
+      <div class="mini-logo">M</div>
+      <p>MyTube</p>
+      <small>Watch. Explore. Enjoy.</small>
+      <small>© 2026 MyTube</small>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <section class="welcome">
+      <div>
+        <span class="eyebrow">YOUR WORLD OF VIDEOS</span>
+        <h1>Discover something <span>amazing.</span></h1>
+        <p>Explore videos, discover creators and enjoy your favourite content.</p>
+      </div>
+      <div class="welcome-art">▶</div>
+    </section>
+
+    <div class="categories" id="categories">
+      <button class="category active" data-category="All">All</button>
+      <button class="category" data-category="Trending">🔥 Trending</button>
+      <button class="category" data-category="Music">♫ Music</button>
+      <button class="category" data-category="Gaming">🎮 Gaming</button>
+      <button class="category" data-category="Tech">💻 Tech</button>
+      <button class="category" data-category="Education">📚 Education</button>
+      <button class="category" data-category="Entertainment">Entertainment</button>
     </div>
 
-    <!-- Modal to Add New Video Temporarily (No Backend Needed) -->
-    <div id="add-modal" class="modal hidden">
-        <div class="modal-content">
-            <span class="close-modal" id="close-modal">&times;</span>
-            <h2>Add Video to Platform</h2>
-            <p class="modal-sub">Paste any YouTube link or direct .mp4 video URL</p>
-            <form id="add-video-form">
-                <input type="text" id="vid-title" placeholder="Video Title" required>
-                <input type="text" id="vid-channel" placeholder="Channel Name" required>
-                <input type="url" id="vid-url" placeholder="YouTube URL or Direct .mp4 Link" required>
-                <input type="url" id="vid-thumb" placeholder="Thumbnail Image URL (Optional)">
-                <select id="vid-category">
-                    <option value="Coding">Coding</option>
-                    <option value="Tech">Tech</option>
-                    <option value="Music">Music</option>
-                    <option value="Gaming">Gaming</option>
-                    <option value="Trending">Trending</option>
-                </select>
-                <textarea id="vid-desc" placeholder="Video Description" rows="3"></textarea>
-                <button type="submit" class="submit-btn">Publish Video</button>
-            </form>
+    <section class="video-section">
+      <div class="section-heading">
+        <div>
+          <h2 id="sectionTitle">Recommended for you</h2>
+          <p>Fresh content picked for your entertainment</p>
         </div>
-    </div>
+        <span class="live-label">● EXPLORE</span>
+      </div>
 
-    <script src="script.js"></script>
+      <div class="video-grid" id="videoGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <div>🔍</div>
+        <h3>No videos found</h3>
+        <p>Try another search or category.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-logo">My<span>Tube</span></div>
+      <p>Your world. Your videos. Your MyTube.</p>
+      <p>© 2026 MyTube. All rights reserved.</p>
+    </footer>
+  </main>
+</div>
+
+<!-- Video Player -->
+<div class="modal" id="videoModal">
+  <div class="modal-content player-modal">
+    <button class="close-btn" id="closePlayer">✕</button>
+    <video id="videoPlayer" controls playsinline></video>
+    <h2 id="playerTitle">Video title</h2>
+    <p id="playerChannel"></p>
+    <p id="playerDescription"></p>
+  </div>
+</div>
+
+<!-- Upload Demo -->
+<div class="modal" id="uploadModal">
+  <div class="modal-content upload-modal">
+    <button class="close-btn" id="closeUpload">✕</button>
+    <h2>Upload a Video</h2>
+    <p>This is a frontend demo. Real uploads will be enabled with Firebase later.</p>
+    <input type="text" id="uploadTitle" placeholder="Video title">
+    <input type="url" id="uploadUrl" placeholder="Video URL (MP4)">
+    <button class="primary-btn" id="demoUpload">Preview Upload</button>
+    <p class="upload-message" id="uploadMessage"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
 </body>
-</html>
+          </html>
+            
